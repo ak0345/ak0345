@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="600" height="440" role="img" aria-label="Mini-Catan Multi-Agent RL and The Conversion Gap: 7-Hex Board, 6-Head DQN, and Empirical Diagnostic">
+  <defs>
+    <linearGradient id="ct-light-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#eef2f7"/>
+    </linearGradient>
+    <radialGradient id="ct-light-glow-a" cx="15%" cy="10%" r="55%">
+      <stop offset="0%" stop-color="#4457c9" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#4457c9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ct-light-glow-b" cx="85%" cy="85%" r="50%">
+      <stop offset="0%" stop-color="#0f9d78" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0f9d78" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="ct-light-card-clip">
+      <rect x="0.5" y="0.5" width="599" height="439" rx="14"/>
+    </clipPath>
+  </defs>
+  <style>
+    .sans { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .title { font-size: 16px; font-weight: 600; letter-spacing: -0.2px; }
+    .subtitle { font-size: 11.5px; font-weight: 400; }
+    .sec-hdr { font-size: 9.6px; font-weight: 600; letter-spacing: 0.45px; }
+    .sub-note { font-size: 9.5px; font-weight: 400; }
+    .tile-num { font-size: 10px; font-weight: 700; }
+    .tile-res { font-size: 7.2px; font-weight: 600; letter-spacing: 0.4px; }
+    .head-lbl { font-size: 10.5px; font-weight: 500; }
+    .head-tag { font-size: 8.8px; font-weight: 500; }
+    .badge-txt { font-size: 9.8px; font-weight: 500; }
+    .stat-big { font-size: 25px; font-weight: 700; letter-spacing: -0.5px; }
+    .stat-sub { font-size: 10.2px; font-weight: 400; }
+    .diag-hdr { font-size: 12.2px; font-weight: 600; }
+    .diag-txt { font-size: 10.1px; font-weight: 400; }
+    .legend-lbl { font-size: 9.5px; font-weight: 500; }
+    .footer { font-size: 10.3px; font-weight: 400; }
+    @keyframes ct-light-edge-pulse {
+      0%, 100% { stroke-opacity: 0.30; stroke-width: 5.5; }
+      50% { stroke-opacity: 0.85; stroke-width: 8.0; }
+    }
+    @keyframes ct-light-node-pulse {
+      0%, 100% { opacity: 0.18; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(1.45); }
+    }
+    .active-edge-glow {
+      animation: ct-light-edge-pulse 2.8s ease-in-out infinite;
+    }
+    .active-node-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ct-light-node-pulse 2.8s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .active-edge-glow { animation: none; stroke-opacity: 0.45; stroke-width: 6.5; }
+      .active-node-ring { animation: none; opacity: 0.30; }
+    }
+  </style>
+  <g clip-path="url(#ct-light-card-clip)"><rect x="0" y="0" width="600" height="440" fill="url(#ct-light-bg)"/><rect x="0" y="0" width="600" height="440" fill="url(#ct-light-glow-a)"/><rect x="0" y="0" width="600" height="440" fill="url(#ct-light-glow-b)"/></g>
+  <rect x="0.5" y="0.5" width="599" height="439" rx="14" fill="none" stroke="#d8dee6" stroke-width="1"/>
+  <text x="24" y="38" class="sans title" fill="#0b0f14">Mini-Catan Multi-Agent RL &amp; The Conversion Gap</text>
+  <text x="24" y="57" class="sans subtitle" fill="#57606a">KCL First-Class BSc Dissertation · Custom Gym engine &amp; 6-head self-play DQN</text>
+  <rect x="22" y="76" width="556" height="228" rx="12" fill="#f6f8fa" stroke="#d8dee6" stroke-width="1"/>
+  <line x1="312" y1="90" x2="312" y2="290" stroke="#d8dee6" stroke-width="1"/>
+  <text x="36" y="95" class="mono sec-hdr" fill="#57606a">7-HEX MINI-CATAN BOARD</text>
+  <polygon points="167.0,156.0 194.7,172.0 194.7,204.0 167.0,220.0 139.3,204.0 139.3,172.0" fill="#eceff3" stroke="#d8dee6" stroke-width="1.3" stroke-linejoin="round"/>
+  <circle cx="167.0" cy="184.5" r="10" fill="#ffffff" stroke="#d8dee6" stroke-width="1"/>
+  <text x="167.0" y="188.1" text-anchor="middle" class="mono tile-num" fill="#8c959f">7</text>
+  <text x="167.0" y="204.5" text-anchor="middle" class="mono tile-res" fill="#57606a">DESERT</text>
+  <polygon points="222.4,156.0 250.1,172.0 250.1,204.0 222.4,220.0 194.7,204.0 194.7,172.0" fill="#e6ecfa" stroke="#d8dee6" stroke-width="1.3" stroke-linejoin="round"/>
+  <circle cx="222.4" cy="184.5" r="10" fill="#ffffff" stroke="#d8dee6" stroke-width="1"/>
+  <text x="222.4" y="188.1" text-anchor="middle" class="mono tile-num" fill="#0b0f14">5</text>
+  <text x="222.4" y="204.5" text-anchor="middle" class="mono tile-res" fill="#57606a">ORE</text>
+  <polygon points="194.7,204.0 222.4,220.0 222.4,252.0 194.7,268.0 167.0,252.0 167.0,220.0" fill="#fae8e6" stroke="#d8dee6" stroke-width="1.3" stroke-linejoin="round"/>
+  <circle cx="194.7" cy="232.5" r="10" fill="#ffffff" stroke="#d8dee6" stroke-width="1"/>
+  <text x="194.7" y="236.1" text-anchor="middle" class="mono tile-num" fill="#0b0f14">9</text>
+  <text x="194.7" y="252.5" text-anchor="middle" class="mono tile-res" fill="#57606a">BRICK</text>
+  <polygon points="139.3,204.0 167.0,220.0 167.0,252.0 139.3,268.0 111.6,252.0 111.6,220.0" fill="#e1f4f0" stroke="#d8dee6" stroke-width="1.3" stroke-linejoin="round"/>
+  <circle cx="139.3" cy="232.5" r="10" fill="#ffffff" stroke="#d8dee6" stroke-width="1"/>
+  <text x="139.3" y="236.1" text-anchor="middle" class="mono tile-num" fill="#0b0f14">4</text>
+  <text x="139.3" y="252.5" text-anchor="middle" class="mono tile-res" fill="#57606a">SHEEP</text>
+  <polygon points="111.6,156.0 139.3,172.0 139.3,204.0 111.6,220.0 83.9,204.0 83.9,172.0" fill="#fbf3dc" stroke="#d8dee6" stroke-width="1.3" stroke-linejoin="round"/>
+  <circle cx="111.6" cy="184.5" r="10" fill="#ffffff" stroke="#d8dee6" stroke-width="1"/>
+  <text x="111.6" y="188.1" text-anchor="middle" class="mono tile-num" fill="#0b0f14">10</text>
+  <text x="111.6" y="204.5" text-anchor="middle" class="mono tile-res" fill="#57606a">WHEAT</text>
+  <polygon points="139.3,108.0 167.0,124.0 167.0,156.0 139.3,172.0 111.6,156.0 111.6,124.0" fill="#e2f3ec" stroke="#d8dee6" stroke-width="1.3" stroke-linejoin="round"/>
+  <circle cx="139.3" cy="136.5" r="10" fill="#ffffff" stroke="#d8dee6" stroke-width="1"/>
+  <text x="139.3" y="140.1" text-anchor="middle" class="mono tile-num" fill="#dc2626">6</text>
+  <text x="139.3" y="156.5" text-anchor="middle" class="mono tile-res" fill="#57606a">WOOD</text>
+  <polygon points="194.7,108.0 222.4,124.0 222.4,156.0 194.7,172.0 167.0,156.0 167.0,124.0" fill="#fbf3dc" stroke="#d8dee6" stroke-width="1.3" stroke-linejoin="round"/>
+  <circle cx="194.7" cy="136.5" r="10" fill="#ffffff" stroke="#d8dee6" stroke-width="1"/>
+  <text x="194.7" y="140.1" text-anchor="middle" class="mono tile-num" fill="#dc2626">8</text>
+  <text x="194.7" y="156.5" text-anchor="middle" class="mono tile-res" fill="#57606a">WHEAT</text>
+  <line x1="167.0" y1="156.0" x2="194.7" y2="172.0" stroke="#4457c9" stroke-linecap="round" class="active-edge-glow"/>
+  <line x1="167.0" y1="156.0" x2="194.7" y2="172.0" stroke="#4457c9" stroke-width="3.4" stroke-linecap="round"/>
+  <line x1="194.7" y1="172.0" x2="222.4" y2="156.0" stroke="#4457c9" stroke-width="3.4" stroke-linecap="round"/>
+  <line x1="167.0" y1="156.0" x2="167.0" y2="124.0" stroke="#4457c9" stroke-width="3.4" stroke-linecap="round"/>
+  <line x1="167.0" y1="220.0" x2="139.3" y2="204.0" stroke="#0f9d78" stroke-width="3.4" stroke-linecap="round"/>
+  <line x1="139.3" y1="204.0" x2="111.6" y2="220.0" stroke="#0f9d78" stroke-width="3.4" stroke-linecap="round"/>
+  <line x1="167.0" y1="220.0" x2="194.7" y2="204.0" stroke="#0f9d78" stroke-width="3.4" stroke-linecap="round"/>
+  <circle cx="167.0" cy="156.0" r="9.5" fill="none" stroke="#4457c9" stroke-width="1.5" class="active-node-ring"/>
+  <polygon points="167.0,149.5 172.5,154.5 172.5,161.0 161.5,161.0 161.5,154.5" fill="#4457c9" stroke="#f6f8fa" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="222.4,149.5 227.9,154.5 227.9,161.0 216.9,161.0 216.9,154.5" fill="#4457c9" stroke="#f6f8fa" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="167.0,213.5 172.5,218.5 172.5,225.0 161.5,225.0 161.5,218.5" fill="#0f9d78" stroke="#f6f8fa" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="111.6,213.5 117.1,218.5 117.1,225.0 106.1,225.0 106.1,218.5" fill="#0f9d78" stroke="#f6f8fa" stroke-width="1.5" stroke-linejoin="round"/>
+  <g>
+    <polygon points="73,281.5 77,285 77,289.5 69,289.5 69,285" fill="#4457c9"/>
+    <text x="83" y="289" class="sans legend-lbl" fill="#57606a">Player 1 · DQN</text>
+    <polygon points="183,281.5 187,285 187,289.5 179,289.5 179,285" fill="#0f9d78"/>
+    <text x="193" y="289" class="sans legend-lbl" fill="#57606a">Player 2 · Opp</text>
+  </g>
+  <text x="326" y="95" class="mono sec-hdr" fill="#57606a">6-HEAD DQN DECOMPOSITION</text>
+  <text x="326" y="110" class="sans sub-note" fill="#8c959f">Stylised Q-head weights: trading vs. VP</text>
+  <g>
+    <text x="326" y="131.2" class="sans head-lbl" fill="#0b0f14">Player Trade</text>
+    <rect x="408" y="124.0" width="114" height="8" rx="4" fill="#e6ebf2"/>
+    <rect x="408" y="124.0" width="100.3" height="8" rx="4" fill="#0f9d78" fill-opacity="0.88"/>
+    <text x="530" y="130.8" class="mono head-tag" fill="#8c959f">econ</text>
+  </g>
+  <g>
+    <text x="326" y="152.7" class="sans head-lbl" fill="#0b0f14">Bank Trade</text>
+    <rect x="408" y="145.5" width="114" height="8" rx="4" fill="#e6ebf2"/>
+    <rect x="408" y="145.5" width="90.1" height="8" rx="4" fill="#0f9d78" fill-opacity="0.88"/>
+    <text x="530" y="152.3" class="mono head-tag" fill="#8c959f">econ</text>
+  </g>
+  <g>
+    <text x="326" y="174.2" class="sans head-lbl" fill="#0b0f14">Road</text>
+    <rect x="408" y="167.0" width="114" height="8" rx="4" fill="#e6ebf2"/>
+    <rect x="408" y="167.0" width="75.2" height="8" rx="4" fill="#4457c9" fill-opacity="0.88"/>
+    <text x="530" y="173.8" class="mono head-tag" fill="#8c959f">expand</text>
+  </g>
+  <g>
+    <text x="326" y="195.7" class="sans head-lbl" fill="#0b0f14">Dev Card</text>
+    <rect x="408" y="188.5" width="114" height="8" rx="4" fill="#e6ebf2"/>
+    <rect x="408" y="188.5" width="59.3" height="8" rx="4" fill="#4457c9" fill-opacity="0.88"/>
+    <text x="530" y="195.3" class="mono head-tag" fill="#8c959f">card</text>
+  </g>
+  <g>
+    <text x="326" y="217.2" class="sans head-lbl" fill="#0b0f14">Settlement</text>
+    <rect x="408" y="210.0" width="114" height="8" rx="4" fill="#e6ebf2"/>
+    <rect x="408" y="210.0" width="38.8" height="8" rx="4" fill="#d97706" fill-opacity="0.88"/>
+    <text x="530" y="216.8" class="mono head-tag" fill="#d97706">VP ↓</text>
+  </g>
+  <g>
+    <text x="326" y="238.7" class="sans head-lbl" fill="#0b0f14">End Turn</text>
+    <rect x="408" y="231.5" width="114" height="8" rx="4" fill="#e6ebf2"/>
+    <rect x="408" y="231.5" width="31.9" height="8" rx="4" fill="#8c959f" fill-opacity="0.88"/>
+    <text x="530" y="238.3" class="mono head-tag" fill="#8c959f">pass</text>
+  </g>
+  <rect x="326" y="265" width="238" height="26" rx="8" fill="#ffffff" stroke="#d8dee6" stroke-width="1"/>
+  <text x="445" y="281.5" text-anchor="middle" class="mono badge-txt" fill="#57606a">PyTorch · OpenAI Gym · 2P Self-Play</text>
+  <rect x="22" y="316" width="556" height="82" rx="12" fill="#f6f8fa" stroke="#d8dee6" stroke-width="1"/>
+  <text x="36" y="334" class="mono sec-hdr" fill="#57606a">EMPIRICAL DIAGNOSTIC (HONEST EVALUATION)</text>
+  <text x="36" y="369" class="sans stat-big" fill="#0f9d78">88.9%</text>
+  <text x="36" y="386" class="sans stat-sub" fill="#57606a">Win rate vs. Random baseline</text>
+  <line x1="204" y1="342" x2="204" y2="388" stroke="#d8dee6" stroke-width="1"/>
+  <text x="220" y="354" class="sans diag-hdr" fill="#d97706">Conversion Gap vs. Greedy</text>
+  <text x="220" y="371" class="sans diag-txt" fill="#57606a">Sustains trading &amp; resource inventories, yet fails</text>
+  <text x="220" y="386" class="sans diag-txt" fill="#57606a">to convert into wins — motivating world models.</text>
+  <text x="300" y="420" text-anchor="middle" class="sans footer" fill="#57606a">Next: vectorised JAX port for 3–4P emergent economy &amp; world-model MARL.</text>
+</svg>

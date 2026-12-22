@@ -1,152 +1,116 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-  <img alt="Muhammad Ali Khan — MSc Data Science and Machine Learning, UCL" src="assets/hero-dark.svg" width="100%">
-</picture>
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+    <img alt="Muhammad Ali Khan — Machine Learning Researcher" src="assets/hero-dark.svg" width="100%">
+  </picture>
+</div>
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/muhammad-ali-khan-7a3464216"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-muhammad--ali--khan-7c9cff?style=flat-square&logo=linkedin&logoColor=white&labelColor=0b0f14"></a>
-  &nbsp;
-  <a href="mailto:alikhan232002@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-alikhan232002%40gmail.com-5eead4?style=flat-square&logo=gmail&logoColor=white&labelColor=0b0f14"></a>
-  &nbsp;
-  <img alt="Location" src="https://img.shields.io/badge/London-UK-8b949e?style=flat-square&logo=googlemaps&logoColor=white&labelColor=0b0f14">
-</p>
+<br/>
 
-<p align="center">
-  <b>I work on generative models (flow matching, discrete diffusion, GFlowNets) and on the reinforcement learning that steers them.</b><br>
-  <sub>MSc at UCL (predicted Distinction) · First-class BSc from KCL · two NeurIPS workshop submissions in preparation</sub>
-</p>
+<div align="center">
+  <a href="https://openreview.net/forum?id=VGyjG8Gy29"><img src="https://img.shields.io/badge/OpenReview-NeurIPS_2026_BeNTo-2563eb?style=flat-square&labelColor=0b0f14" alt="OpenReview Paper"/></a>
+  <a href="https://orcid.org/0009-0006-0542-3522"><img src="https://img.shields.io/badge/ORCID-0009--0006--0542--3522-a6ce39?style=flat-square&logo=orcid&logoColor=white&labelColor=0b0f14" alt="ORCID"/></a>
+  <a href="https://www.linkedin.com/in/muhammad-ali-khan-7a3464216"><img src="https://img.shields.io/badge/LinkedIn-Muhammad_Ali_Khan-0a66c2?style=flat-square&logo=linkedin&logoColor=white&labelColor=0b0f14" alt="LinkedIn"/></a>
+  <a href="mailto:alikhan232002@gmail.com"><img src="https://img.shields.io/badge/Email-alikhan232002%40gmail.com-334155?style=flat-square&logo=gmail&logoColor=white&labelColor=0b0f14" alt="Email"/></a>
+  <img src="https://img.shields.io/badge/London-UK-1e293b?style=flat-square&labelColor=0b0f14" alt="London, UK"/>
+</div>
 
-<br>
+<br/>
 
-## Sample work
+<div align="center">
 
-### Flow matching: what the coupling costs you
+**Machine learning researcher working on reinforcement learning, masked discrete diffusion, and probabilistic generative modelling.**
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/ak0345/ak0345/renders/flow_dark.gif" width="100%" alt="Two panels comparing independent and optimal-transport couplings transporting a Gaussian into caffeine">
-</p>
+<sub>MSc Data Science &amp; ML, UCL (71.5% dissertation) · First-Class BSc CS with AI, KCL · NeurIPS 2026 BeNTo Workshop (equal first author)</sub><br/>
+<sub>Currently exploring policy gradients for discrete diffusion, learned world models, and uncertainty-aware decision-making.</sub>
 
-Flow matching pins down the marginals but leaves the pairing of noise to data
-free. Both panels transport the same Gaussian onto the same molecule with the
-same seed; only the coupling differs. Colour tracks each particle's starting
-angle, so the shredded colour wheel on the left *is* the conditional averaging
-the network is forced to do and it is why that model needs far more
-integration steps to sample cleanly. Re-rendered weekly by CI, inference only.
+</div>
 
-<sub>**PyTorch · minibatch OT · rdkit · GitHub Actions**</sub> &nbsp;
-<a href="https://github.com/ak0345/ak0345/tree/main/flow-matching-2d">Code, derivation and the NFE ablation →</a>
+---
 
-<table>
-<tr>
-<td width="50%" valign="top">
+## Featured Research
 
-### Flow matching on a manifold
+### Return-Weighted ELBO Fine-Tuning Degrades Masked Diffusion Planners
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/ak0345/ak0345/renders/sphere_dark.gif" width="94%" alt="Particles flowing across a rotating globe into an icosahedral constellation">
-</p>
+<sub>**Muhammad Ali Khan\***, **Mathis Weil\***, Ahmet H. Güzel, Jack Parker-Holder, Ilija Bogunovic · *NeurIPS 2026 Workshop: Beyond Next-Token Prediction (BeNTo)* · \*Equal contribution</sub>
 
-Riemannian flow matching on $S^2$: geodesic probability paths, a tangent-space
-network, and integration by exponential map. Uniform on the sphere to twelve von
-Mises–Fisher modes.
+<br/>
 
-<sub>**Riemannian geometry · PyTorch**</sub>
+<a href="https://openreview.net/forum?id=VGyjG8Gy29">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/remdm-bento-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/remdm-bento-light.svg">
+    <img alt="Return-Weighted ELBO Fine-Tuning Degrades Masked Diffusion Planners" src="assets/remdm-bento-dark.svg" width="100%">
+  </picture>
+</a>
 
-<a href="https://github.com/ak0345/ak0345/tree/main/flow-matching-sphere">Read the code →</a>
+A 25-condition × 3-seed empirical and mechanistic study of return-weighted denoising fine-tuning for Remasking Discrete Diffusion (ReMDM) planners across **Craftax Classic** (JAX/Flax) and **MiniHack** (PyTorch). Every tested Craftax fine-tuning condition finishes below the imitation-pretrained DAgger checkpoint (`11.81 → 8.22`). Gradient decomposition and matched rollout/evaluation sampling show that sampling mismatch—rather than reward weighting alone—accounts for most of the degradation (`3.68 → 0.26` drop).
 
-</td>
-<td width="50%" valign="top">
+[OpenReview Paper →](https://openreview.net/forum?id=VGyjG8Gy29) · [Craftax (JAX/Flax) →](https://github.com/mathisweil/craftax-ReMDM-planner) · [MiniHack (PyTorch) →](https://github.com/mathisweil/minihack-ReMDM-planner)
 
-### Remasking Discrete Diffusion, live
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/remdm-preview-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/remdm-preview-light.svg">
-  <img src="assets/remdm-preview-dark.svg" width="100%" alt="Schematic of any-order masked diffusion decoding with a remasking step">
-</picture>
-
-An interactive Space that writes text **out of order** — committing
-high-confidence tokens first, then remasking and resampling the ones it got
-wrong, side by side with left-to-right decoding.
-
-<sub>**Discrete diffusion · Gradio · Hugging Face Spaces**</sub>
-
-<img alt="Status" src="https://img.shields.io/badge/status-in%20progress-8b949e?style=flat-square&labelColor=0b0f14">
-
-</td>
-</tr>
-</table>
-
-<br>
-
-## Research
+<br/>
 
 <table>
-<tr><td width="24%" valign="top"><b>MSc Dissertation</b><br><sub>UCL AI Centre<br>Prof. Brooks Paige</sub></td>
-<td valign="top">
-
-**Where does reward steering stop working on a frozen molecular generative model?**
-Trained logit and hidden-state GFlowNet guides under RTB/DB objectives against
-full-weight and LoRA fine-tuning on Quetzal / GEOM-Drugs, evaluated on GuacaMol
-MPO. Found a hard ceiling on achievable reward set by the pretraining
-distribution and identified the mechanism that enforces it.
-
-</td></tr>
-
-<tr><td valign="top"><b>Discrete Diffusion Planners</b><br><sub>Supervised by Jack Parker-Holder<br>Google DeepMind / UCL</sub></td>
-<td valign="top">
-
-ReMDM as a **non-myopic trajectory planner** across MiniHack and Craftax: an
-order-of-magnitude improvement over PPO, DQN and Decision Transformer baselines,
-with the strongest zero-shot OOD transfer of the set. A 25-condition ablation
-suite isolated a *double intractability* blocking RL fine-tuning of masked
-discrete diffusion which is an analytically intractable log-likelihood, compounded by
-non-discriminative reward surrogates under sparse rewards.
-
-</td></tr>
-
-<tr><td valign="top"><b>BSc Dissertation</b><br><sub>KCL · First-class</sub></td>
-<td valign="top">
-
-Built a full Settlers of Catan environment from scratch in PyTorch and trained
-DQN agents by self-play, scaling from a Mini-Catan simulator to the complete
-game. 88.9% win rate against random opponents and more interestingly, a
-characterisation of *how* it collapses against stronger play, which is a
-readable argument for learned world models.
-
-</td></tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/ak0345/masters-diss">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/mol-guidance-dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="assets/mol-guidance-light.svg">
+          <img alt="When Does Atom-Level Guidance Steer a Frozen Molecular Generator?" src="assets/mol-guidance-dark.svg" width="100%">
+        </picture>
+      </a>
+      <br/><br/>
+      <strong>MSc Dissertation · UCL AI Centre (Prof. Brooks Paige)</strong><br/>
+      <em>"When Does Atom-Level Guidance Steer a Frozen Molecular Generator?"</em>
+      <p>
+        Cross-architecture study of GFlowNet/RTB guides (<code>LogitGuide</code>, <code>TempGainGuide</code>, <code>HiddenGuide</code>) on frozen GEOM-Drugs priors (<strong>Quetzal</strong> 3D, <strong>MolGPT</strong> 1D, <strong>G2PT</strong> 2D). Shows that atom-level guidance surpasses Best-of-10k on local atom targets (<code>+0.14</code> on nitrogen) while hitting a hard prior-support ceiling on multi-property drug MPOs.
+      </p>
+      <a href="https://github.com/ak0345/masters-diss">Code &amp; ablations (<code>masters-diss</code>) →</a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/ak0345/catan-RL">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/catan-rl-dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="assets/catan-rl-light.svg">
+          <img alt="Mini-Catan Multi-Agent RL" src="assets/catan-rl-dark.svg" width="100%">
+        </picture>
+      </a>
+      <br/><br/>
+      <strong>BSc Dissertation · KCL (First-Class Honours)</strong><br/>
+      <em>Mini-Catan Multi-Agent RL</em>
+      <p>
+        Built a configurable hexagonal board engine and OpenAI Gym environment from scratch in Python/PyTorch. Trained 6-head self-play DQN agents achieving an <strong>88.9% win rate vs. random</strong>, while diagnosing why model-free policies accumulate resources without reliably converting them into victories against greedy play—motivating learned world models in MARL.
+      </p>
+      <a href="https://github.com/ak0345/catan-RL">Environment &amp; agents (<code>catan-RL</code>) →</a>
+    </td>
+  </tr>
 </table>
 
-<br>
+---
 
 ## Elsewhere
 
-**Pakistan National Disaster Management Authority** — hybrid LSTM+CNN models
-predicting urban smog from three years of satellite air quality data (≈8% MSE),
-on `xarray`/`rioxarray` pipelines handling billions of points. Deployed in
-NDMA's real-time alert system; now expanding from city-level models to a
-nationwide spatio-temporal framework.
-
-<br>
-
-## Toolbelt
-
-<p>
-  <img alt="Python" src="https://img.shields.io/badge/Python-7c9cff?style=flat-square&logo=python&logoColor=white&labelColor=0b0f14">
-  <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-7c9cff?style=flat-square&logo=pytorch&logoColor=white&labelColor=0b0f14">
-  <img alt="JAX" src="https://img.shields.io/badge/JAX-7c9cff?style=flat-square&logo=google&logoColor=white&labelColor=0b0f14">
-  <img alt="TensorFlow" src="https://img.shields.io/badge/TensorFlow-7c9cff?style=flat-square&logo=tensorflow&logoColor=white&labelColor=0b0f14">
-  <img alt="NumPy" src="https://img.shields.io/badge/NumPy-5eead4?style=flat-square&logo=numpy&logoColor=white&labelColor=0b0f14">
-  <img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-5eead4?style=flat-square&logo=scikitlearn&logoColor=white&labelColor=0b0f14">
-  <img alt="xarray" src="https://img.shields.io/badge/xarray-5eead4?style=flat-square&labelColor=0b0f14&color=5eead4">
-  <img alt="Weights and Biases" src="https://img.shields.io/badge/W%26B-8b949e?style=flat-square&logo=weightsandbiases&logoColor=white&labelColor=0b0f14">
-  <img alt="Linux" src="https://img.shields.io/badge/Linux-8b949e?style=flat-square&logo=linux&logoColor=white&labelColor=0b0f14">
-  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-8b949e?style=flat-square&logo=postgresql&logoColor=white&labelColor=0b0f14">
-</p>
-
-<sub>Also: mixed-precision and distributed training, Bayesian deep learning, R, C++, Java.</sub>
-
-<br>
+- **Pakistan National Disaster Management Authority (NDMA)** — Built hybrid LSTM + CNN models forecasting urban smog from three years of satellite air-quality data (~8% MSE) on `xarray`/`rioxarray` geospatial pipelines processing billions of data points; deployed in NDMA's real-time alert system and expanding toward a nationwide spatio-temporal framework.
+- **Community & Leadership** — NeurIPS 2026 Sydney · King's College London Boat Club Men's Captain (2024–25).
 
 ---
+
+## Technical Stack
+
+<p>
+  <img src="https://img.shields.io/badge/Python-1e293b?style=flat-square&logo=python&logoColor=93c5fd&labelColor=0b0f14" alt="Python"/>
+  <img src="https://img.shields.io/badge/PyTorch-1e293b?style=flat-square&logo=pytorch&logoColor=f97316&labelColor=0b0f14" alt="PyTorch"/>
+  <img src="https://img.shields.io/badge/JAX-1e293b?style=flat-square&logo=google&logoColor=38bdf8&labelColor=0b0f14" alt="JAX"/>
+  <img src="https://img.shields.io/badge/NumPy-1e293b?style=flat-square&logo=numpy&logoColor=60a5fa&labelColor=0b0f14" alt="NumPy"/>
+  <img src="https://img.shields.io/badge/SciPy-1e293b?style=flat-square&logo=scipy&logoColor=60a5fa&labelColor=0b0f14" alt="SciPy"/>
+  <img src="https://img.shields.io/badge/scikit--learn-1e293b?style=flat-square&logo=scikitlearn&logoColor=fb923c&labelColor=0b0f14" alt="scikit-learn"/>
+  <img src="https://img.shields.io/badge/RDKit-1e293b?style=flat-square&labelColor=0b0f14" alt="RDKit"/>
+  <img src="https://img.shields.io/badge/xarray-1e293b?style=flat-square&labelColor=0b0f14" alt="xarray"/>
+  <img src="https://img.shields.io/badge/Weights_%26_Biases-1e293b?style=flat-square&logo=weightsandbiases&logoColor=facc15&labelColor=0b0f14" alt="Weights & Biases"/>
+  <img src="https://img.shields.io/badge/Slurm_%2F_HPC-1e293b?style=flat-square&labelColor=0b0f14" alt="Slurm / HPC"/>
+  <img src="https://img.shields.io/badge/Git-1e293b?style=flat-square&logo=git&logoColor=f87171&labelColor=0b0f14" alt="Git"/>
+  <img src="https://img.shields.io/badge/PostgreSQL-1e293b?style=flat-square&logo=postgresql&logoColor=60a5fa&labelColor=0b0f14" alt="PostgreSQL"/>
+  <img src="https://img.shields.io/badge/Linux-1e293b?style=flat-square&logo=linux&logoColor=e2e8f0&labelColor=0b0f14" alt="Linux"/>
+</p>

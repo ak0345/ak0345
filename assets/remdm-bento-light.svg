@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="390" viewBox="0 0 1000 390" role="img" aria-label="Return-Weighted ELBO Fine-Tuning Degrades Masked Diffusion Planners — NeurIPS 2026 BeNTo Workshop">
+  <title>Return-Weighted ELBO Fine-Tuning Degrades Masked Diffusion Planners</title>
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#eef2f7"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .remask-halo {
+      animation: pulse-halo 3.2s ease-in-out infinite;
+    }
+    .remask-chip {
+      animation: pulse-chip 3.2s ease-in-out infinite;
+    }
+    .remask-arrow {
+      animation: dash-flow 3.4s linear infinite;
+    }
+    @keyframes pulse-halo {
+      0%, 100% { stroke-opacity: 0.16; }
+      50% { stroke-opacity: 0.62; }
+    }
+    @keyframes pulse-chip {
+      0%, 100% { opacity: 0.88; }
+      50% { opacity: 1; }
+    }
+    @keyframes dash-flow {
+      from { stroke-dashoffset: 16.5; }
+      to { stroke-dashoffset: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .remask-halo, .remask-chip, .remask-arrow {
+        animation: none !important;
+      }
+    }
+  </style>
+
+  <!-- Outer card -->
+  <rect x="0.5" y="0.5" width="999" height="389" rx="14" fill="url(#bg-grad)" stroke="#d8dee6" stroke-width="1"/>
+
+  <!-- Header strip -->
+  <text x="24" y="40" font-family='ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="17" font-weight="600" letter-spacing="-0.01em" fill="#0b0f14">Return-Weighted ELBO Fine-Tuning Degrades Masked Diffusion Planners</text>
+
+  <rect x="758" y="23" width="218" height="24" rx="12" fill="#4457c9" fill-opacity="0.09" stroke="#4457c9" stroke-opacity="0.36" stroke-width="1"/>
+  <text x="867" y="39" text-anchor="middle" font-family='ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11.5" font-weight="600" fill="#4457c9">NeurIPS 2026 · BeNTo Workshop</text>
+
+  <text x="24" y="62" font-family='ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="12.5" fill="#57606a">Craftax Classic (JAX · H=32) &amp; MiniHack (PyTorch · H=64) · 25 ablation conditions × 3 seeds · Spearman <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" fill="#0b0f14">ρ(KL, score) = −0.92</tspan></text>
+
+  <!-- Left panel: ReMDM trajectory denoising & gradient diagnosis -->
+  <rect x="24" y="82" width="392" height="272" rx="10" fill="#f6f8fa" stroke="#d8dee6" stroke-width="1"/>
+  <text x="40" y="103" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.02em" fill="#57606a">ANY-ORDER REMASKING DIFFUSION PLANNER (ReMDM)</text>
+  <line x1="40" y1="112" x2="400" y2="112" stroke="#d8dee6" stroke-width="1" stroke-opacity="0.8"/>
+  <g fill="none" stroke-linecap="round">
+    <line x1="160.0" y1="146" x2="160.0" y2="155" stroke="#4457c9" stroke-width="1" stroke-opacity="0.35"/>
+    <line x1="322.0" y1="146" x2="322.0" y2="155" stroke="#4457c9" stroke-width="1" stroke-opacity="0.35"/>
+    <path d="M 160.0 179 Q 133.0 183.5 106.0 188" stroke="#4457c9" stroke-width="1" stroke-opacity="0.28"/>
+    <path d="M 160.0 179 Q 187.0 183.5 214.0 188" stroke="#4457c9" stroke-width="1" stroke-opacity="0.28"/>
+    <path d="M 322.0 179 Q 349.0 183.5 376.0 188" stroke="#4457c9" stroke-width="1" stroke-opacity="0.28"/>
+    <line x1="268.0" y1="213" x2="268.0" y2="231" stroke="#0f9d78" stroke-width="1.4" stroke-dasharray="3 2.5" class="remask-arrow"/>
+    <path d="M 264.5 229 L 268.0 233.5 L 271.5 229" stroke="#0f9d78" stroke-width="1.35" stroke-linejoin="round"/>
+  </g>
+  <text x="276.0" y="226.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="500" fill="#0f9d78">remask low-conf</text>
+  <text x="40" y="137.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#8c959f">t=1.0</text>
+  <rect x="82" y="122" width="48" height="24" rx="5" fill="#ffffff" stroke="#d0d7de" stroke-width="1" stroke-dasharray="2.5 2"/>
+  <text x="106.0" y="137.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#8c959f">[M]</text>
+  <rect x="136" y="122" width="48" height="24" rx="5" fill="#ffffff" stroke="#d0d7de" stroke-width="1" stroke-dasharray="2.5 2"/>
+  <text x="160.0" y="137.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#8c959f">[M]</text>
+  <rect x="190" y="122" width="48" height="24" rx="5" fill="#ffffff" stroke="#d0d7de" stroke-width="1" stroke-dasharray="2.5 2"/>
+  <text x="214.0" y="137.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#8c959f">[M]</text>
+  <rect x="244" y="122" width="48" height="24" rx="5" fill="#ffffff" stroke="#d0d7de" stroke-width="1" stroke-dasharray="2.5 2"/>
+  <text x="268.0" y="137.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#8c959f">[M]</text>
+  <rect x="298" y="122" width="48" height="24" rx="5" fill="#ffffff" stroke="#d0d7de" stroke-width="1" stroke-dasharray="2.5 2"/>
+  <text x="322.0" y="137.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#8c959f">[M]</text>
+  <rect x="352" y="122" width="48" height="24" rx="5" fill="#ffffff" stroke="#d0d7de" stroke-width="1" stroke-dasharray="2.5 2"/>
+  <text x="376.0" y="137.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#8c959f">[M]</text>
+  <text x="40" y="170.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#8c959f">t=0.6</text>
+  <rect x="82" y="155" width="48" height="24" rx="5" fill="#ffffff" stroke="#d0d7de" stroke-width="1" stroke-dasharray="2.5 2"/>
+  <text x="106.0" y="170.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#8c959f">[M]</text>
+  <rect x="136" y="155" width="48" height="24" rx="5" fill="#4457c9" fill-opacity="0.10" stroke="#4457c9" stroke-width="1"/>
+  <text x="160.0" y="170.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#4457c9">wood</text>
+  <rect x="190" y="155" width="48" height="24" rx="5" fill="#ffffff" stroke="#d0d7de" stroke-width="1" stroke-dasharray="2.5 2"/>
+  <text x="214.0" y="170.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#8c959f">[M]</text>
+  <rect x="244" y="155" width="48" height="24" rx="5" fill="#ffffff" stroke="#d0d7de" stroke-width="1" stroke-dasharray="2.5 2"/>
+  <text x="268.0" y="170.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#8c959f">[M]</text>
+  <rect x="298" y="155" width="48" height="24" rx="5" fill="#4457c9" fill-opacity="0.10" stroke="#4457c9" stroke-width="1"/>
+  <text x="322.0" y="170.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#4457c9">pick</text>
+  <rect x="352" y="155" width="48" height="24" rx="5" fill="#ffffff" stroke="#d0d7de" stroke-width="1" stroke-dasharray="2.5 2"/>
+  <text x="376.0" y="170.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#8c959f">[M]</text>
+  <text x="40" y="203.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#8c959f">t=0.3</text>
+  <rect x="82" y="188" width="48" height="24" rx="5" fill="#4457c9" fill-opacity="0.10" stroke="#4457c9" stroke-width="1"/>
+  <text x="106.0" y="203.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#4457c9">move</text>
+  <rect x="136" y="188" width="48" height="24" rx="5" fill="#4457c9" fill-opacity="0.10" stroke="#4457c9" stroke-width="1" stroke-opacity="0.55"/>
+  <text x="160.0" y="203.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#0b0f14">wood</text>
+  <rect x="190" y="188" width="48" height="24" rx="5" fill="#4457c9" fill-opacity="0.10" stroke="#4457c9" stroke-width="1"/>
+  <text x="214.0" y="203.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#4457c9">table</text>
+  <rect x="242" y="186" width="52" height="28" rx="7" fill="none" stroke="#0f9d78" stroke-width="1.25" stroke-opacity="0.35" class="remask-halo"/>
+  <rect x="244" y="188" width="48" height="24" rx="5" fill="#0f9d78" fill-opacity="0.13" stroke="#0f9d78" stroke-width="1.4" class="remask-chip"/>
+  <text x="268.0" y="203.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f9d78">[R]</text>
+  <rect x="298" y="188" width="48" height="24" rx="5" fill="#4457c9" fill-opacity="0.10" stroke="#4457c9" stroke-width="1" stroke-opacity="0.55"/>
+  <text x="322.0" y="203.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#0b0f14">pick</text>
+  <rect x="352" y="188" width="48" height="24" rx="5" fill="#4457c9" fill-opacity="0.10" stroke="#4457c9" stroke-width="1"/>
+  <text x="376.0" y="203.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#4457c9">stone</text>
+  <text x="40" y="250.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#57606a">t=0.0</text>
+  <rect x="82" y="235" width="48" height="24" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="106.0" y="250.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#0b0f14">move</text>
+  <rect x="136" y="235" width="48" height="24" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="160.0" y="250.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#0b0f14">wood</text>
+  <rect x="190" y="235" width="48" height="24" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="214.0" y="250.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#0b0f14">table</text>
+  <rect x="244" y="235" width="48" height="24" rx="5" fill="#ffffff" stroke="#0f9d78" stroke-width="1.2"/>
+  <text x="268.0" y="250.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#0b0f14">craft</text>
+  <rect x="298" y="235" width="48" height="24" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="322.0" y="250.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#0b0f14">pick</text>
+  <rect x="352" y="235" width="48" height="24" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="376.0" y="250.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#0b0f14">stone</text>
+  <rect x="40" y="271" width="360" height="30" rx="7" fill="#ffffff" stroke="#d8dee6" stroke-width="1"/>
+  <text x="52" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#0b0f14">∇L = ∇L<tspan dy="2.5" font-size="8.5" fill="#57606a">imitation</tspan><tspan dy="-2.5"> + </tspan><tspan fill="#dc2626" font-weight="600">g</tspan><tspan dy="2.5" font-size="8.5" fill="#dc2626" font-weight="600">δ</tspan></text>
+  <text x="388" y="290" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#d97706" font-weight="600">‖g<tspan dy="2.2" font-size="8">δ</tspan><tspan dy="-2.2">‖ / ‖∇L</tspan><tspan dy="2.2" font-size="8">BC</tspan><tspan dy="-2.2">‖ = 0.48</tspan></text>
+  <rect x="40" y="308" width="360" height="36" rx="7" fill="#0f9d78" fill-opacity="0.08" stroke="#0f9d78" stroke-opacity="0.32" stroke-width="1"/>
+  <text x="52" y="323" font-family='ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11" fill="#0b0f14">Suppressing <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#dc2626" font-weight="600">g</tspan><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" dy="2" font-size="8.5" fill="#dc2626" font-weight="600">δ</tspan><tspan dy="-2"> alone fails — matching rollout &amp; eval</tspan></text>
+  <text x="52" y="338" font-family='ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11" font-weight="600" fill="#0f9d78">sampling removes ~93% of the drop</text>
+
+  <!-- Right panel: Craftax Classic ablation bar chart -->
+  <rect x="434" y="82" width="542" height="272" rx="10" fill="#f6f8fa" stroke="#d8dee6" stroke-width="1"/>
+  <text x="450" y="103" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.02em" fill="#57606a">CRAFTAX CLASSIC ABLATION SUITE (MEAN ACHIEVEMENT SCORE)</text>
+  <line x1="450" y1="112" x2="960" y2="112" stroke="#d8dee6" stroke-width="1" stroke-opacity="0.8"/>
+  <text x="642.0" y="339.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#8c959f">0</text>
+  <line x1="742.0" y1="133" x2="742.0" y2="322.0" stroke="#d8dee6" stroke-width="1" stroke-opacity="0.55"/>
+  <text x="742.0" y="339.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#8c959f">5</text>
+  <line x1="842.0" y1="133" x2="842.0" y2="322.0" stroke="#d8dee6" stroke-width="1" stroke-opacity="0.55"/>
+  <text x="842.0" y="339.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#8c959f">10</text>
+  <line x1="902.0" y1="133" x2="902.0" y2="322.0" stroke="#d8dee6" stroke-width="1" stroke-opacity="0.55"/>
+  <text x="902.0" y="339.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#8c959f">13</text>
+  <line x1="642.0" y1="322.0" x2="902.0" y2="322.0" stroke="#d8dee6" stroke-width="1"/>
+  <text x="632" y="147.6" text-anchor="end" font-family='ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11.5" font-weight="600" fill="#0b0f14">Matched sampling (50-step)</text>
+  <rect x="642.0" y="136.0" width="260.0" height="15.5" rx="3.5" fill="#eaeff5"/>
+  <rect x="642.0" y="136.0" width="234.8" height="15.5" rx="3.5" fill="#0f9d78" fill-opacity="1.00"/>
+  <text x="868.8" y="147.3" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="600" fill="#ffffff">drop: 3.68 → 0.26</text>
+  <text x="912" y="147.6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f9d78">11.74</text>
+  <text x="632" y="171.1" text-anchor="end" font-family='ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11.5" font-weight="400" fill="#57606a">LoRA (best of 25 conds)</text>
+  <rect x="642.0" y="159.5" width="260.0" height="15.5" rx="3.5" fill="#eaeff5"/>
+  <rect x="642.0" y="159.5" width="232.6" height="15.5" rx="3.5" fill="#4457c9" fill-opacity="1.00"/>
+  <text x="912" y="171.1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#0b0f14">11.63</text>
+  <text x="632" y="194.6" text-anchor="end" font-family='ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11.5" font-weight="400" fill="#57606a">Group C · Arch. freezing</text>
+  <rect x="642.0" y="183.0" width="260.0" height="15.5" rx="3.5" fill="#eaeff5"/>
+  <rect x="642.0" y="183.0" width="210.6" height="15.5" rx="3.5" fill="#4457c9" fill-opacity="0.78"/>
+  <text x="912" y="194.6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#0b0f14">10.53</text>
+  <text x="632" y="218.1" text-anchor="end" font-family='ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11.5" font-weight="400" fill="#57606a">Group A · Regularisation</text>
+  <rect x="642.0" y="206.5" width="260.0" height="15.5" rx="3.5" fill="#eaeff5"/>
+  <rect x="642.0" y="206.5" width="194.8" height="15.5" rx="3.5" fill="#4457c9" fill-opacity="0.62"/>
+  <text x="912" y="218.1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#0b0f14">9.74</text>
+  <text x="632" y="241.6" text-anchor="end" font-family='ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11.5" font-weight="600" fill="#0b0f14">Baseline RW-ELBO RL</text>
+  <rect x="642.0" y="230.0" width="260.0" height="15.5" rx="3.5" fill="#eaeff5"/>
+  <rect x="642.0" y="230.0" width="164.4" height="15.5" rx="3.5" fill="#dc2626" fill-opacity="1.00"/>
+  <line x1="808.4" y1="237.8" x2="876.2" y2="237.8" stroke="#dc2626" stroke-width="1" stroke-opacity="0.55" stroke-dasharray="2 2"/>
+  <rect x="820.3" y="230.8" width="44.0" height="13.9" rx="3.5" fill="#f6f8fa"/>
+  <rect x="820.3" y="230.8" width="44.0" height="13.9" rx="3.5" fill="#dc2626" fill-opacity="0.10" stroke="#dc2626" stroke-opacity="0.35" stroke-width="0.9"/>
+  <text x="842.3" y="241.1" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#dc2626">−3.59</text>
+  <text x="912" y="241.6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#dc2626">8.22</text>
+  <text x="632" y="265.1" text-anchor="end" font-family='ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11.5" font-weight="400" fill="#57606a">Group B · Training signal</text>
+  <rect x="642.0" y="253.5" width="260.0" height="15.5" rx="3.5" fill="#eaeff5"/>
+  <rect x="642.0" y="253.5" width="141.4" height="15.5" rx="3.5" fill="#dc2626" fill-opacity="0.75"/>
+  <text x="912" y="265.1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#0b0f14">7.07</text>
+  <text x="632" y="288.6" text-anchor="end" font-family='ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11.5" font-weight="400" fill="#57606a">Unweighted self-imitation</text>
+  <rect x="642.0" y="277.0" width="260.0" height="15.5" rx="3.5" fill="#eaeff5"/>
+  <rect x="642.0" y="277.0" width="94.6" height="15.5" rx="3.5" fill="#dc2626" fill-opacity="0.58"/>
+  <text x="912" y="288.6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#0b0f14">4.73</text>
+  <text x="632" y="312.1" text-anchor="end" font-family='ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11.5" font-weight="400" fill="#57606a">Normalised adv. (worst)</text>
+  <rect x="642.0" y="300.5" width="260.0" height="15.5" rx="3.5" fill="#eaeff5"/>
+  <rect x="642.0" y="300.5" width="74.6" height="15.5" rx="3.5" fill="#dc2626" fill-opacity="0.45"/>
+  <text x="912" y="312.1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#0b0f14">3.73</text>
+  <line x1="878.2" y1="129" x2="878.2" y2="324.0" stroke="#0b0f14" stroke-width="1.25" stroke-opacity="0.65" stroke-dasharray="4 3"/>
+  <circle cx="878.2" cy="129" r="2.2" fill="#0b0f14" fill-opacity="0.8"/>
+  <text x="878.2" y="124" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#0b0f14">DAgger ckpt 11.81</text>
+
+  <!-- Bottom footer -->
+  <text x="24" y="374" font-family='ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="11.5" fill="#57606a">MiniHack (PyTorch): DAgger ckpt 47.5% → Baseline RL <tspan font-weight="600" fill="#dc2626">43.8%</tspan> · zero-shot OOD transfer across held-out dungeon layouts</text>
+</svg>
